@@ -1,0 +1,56 @@
+[
+  {
+    "Model": "Precision 5520",
+    "Manufacturer": "Dell Inc."
+  },
+  {
+    "Version": "10.0.19045",
+    "Build Number": "19045",
+    "Name": "Microsoft Windows 10 Pro"
+  },
+  {
+    "Number Of Logical Processors": 8,
+    "Number Of Cores": 4,
+    "MaxClock Speed": 2901,
+    "Name": "Intel(R) Core(TM) i7-7820HQ CPU @ 2.90GHz",
+    "Manufacturer": "GenuineIntel"
+  },
+  {
+    "Memory Size": [
+      1073741824,
+      null,
+      4293918720
+    ],
+    "Driver Version": [
+      "31.0.101.2127",
+      "10.2.398.176",
+      "31.0.15.2879"
+    ],
+    "Video Processor": [
+      "Intel(R) HD Graphics Family",
+      null,
+      "Quadro M1200"
+    ],
+    "Name": [
+      "Intel(R) HD Graphics 630",
+      "spacedesk Graphics Adapter",
+      "NVIDIA Quadro M1200"
+    ]
+  },
+  {
+    "Total Memory (GB)": 32.0,
+    "Model": [
+      "CT16G4SFRA32A.M16FR ",
+      "M471A2K43CB1-CTD    "
+    ],
+    "Manufacturer": [
+      "859B0000802C",
+      "Samsung"
+    ]
+  },
+  {
+    "Size": 465.0,
+    "Model": "CT500MX500SSD1",
+    "Manufacturer": "(Standard disk drives)"
+  }
+]
