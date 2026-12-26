@@ -33,23 +33,3 @@ if ($UserInput.toUpper() -eq "Y") {
 }
 
 
-
-# function Detect-Python{
-#     $PythonInfo = @{
-#         "Python Available" = $false
-#         "Python Version" = $null
-#         "Python Path" = $null
-#         "Pip Available" = $false
-#         "Pip Version" = $null
-#         "Error Message" = ""
-#     }
-
-#     if (Get-Command python -ErrorAction SilentlyContinue) {
-#         $PythonInfo["Python Available"] = $true
-#         $PythonInfo["Python Version"] = (python).Trim()
-#         $PythonInfo["Python Path"] = where.exe python
-#     } else {
-#         $PythonInfo["Error Message"] = "Python is not installed or not found in the system PATH."
-#     }
-#     $PythonInfo["Python Available"] = [bool](Get-Command python -ErrorAction SilentlyContinue)
-# }
