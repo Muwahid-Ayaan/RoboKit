@@ -33,32 +33,48 @@ if ($UserInput.toUpper() -eq "Y") {
 }
 
 
-$GoForward = $true
+$GoForward = @{
+    "Python" = $true,""
+    "Pip" = $true,""
+    "C++" = $true,""
+    "CMake" = $true,""
+    "Git" = $true,""
+    "CUDA" = $true,""
+    "Visual Studio" = $true,""
+    "Ros2" = $true,""
+}
 
 $PythonInfo = Detect-Python
 
-if ($PythonInfo["Python Available"]) {
+if ($PythonInfo["Python"]) {
     Write-Host "Python is available."
     Write-Host "Python Version: $($PythonInfo["Python Version"])"
     Write-Host "Python Path: $($PythonInfo["Python Path"])"
 
-    if ($PythonInfo["Pip Available"]) {
+    if ($PythonInfo["Pip"]) {
         Write-Host "Pip is available."
         Write-Host "Pip Version: $($PythonInfo["Pip Version"])"
     } else {
-        Write-Host "Error Message: $($PythonInfo["Error Message"])"
-        $GoForward = $false
+        $GoForward["Pip"][0] = $false
+        $GoForward["Pip"][1] += "$($PythonInfo["Error Message"])"
     }
 } else {
-    Write-Host "Python is not available."
-    Write-Host "Error Message: $($PythonInfo["Error Message"])"
-    $GoForward = $false
+    $GoForward["Python"][1] += "$($PythonInfo["Error Message"])"
+    $GoForward["Python"][0] = $false
+}
+
+$ContinueCode = $True
+foreach ($key in $GoForward.Keys) {
+    if ($GoForward[$key][0] -eq $false) {
+        $ContinueCode = $false
+        Write-Host "Error Message: $($GoForward[$key][1])"
+    } 
 }
 
 
-if ($GoForward -eq $false) {
-    Write-Host "Please install Python and/or Pip before proceeding."
+if ($ContinueCode -ne $True){
+    Write-Host "Please fix the previous errors to continue with execution."
     exit
-} 
+}
 
 
