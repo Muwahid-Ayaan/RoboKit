@@ -1,7 +1,7 @@
 # Get-Version -Name "PowerShell"
 Import-Module "$PSScriptRoot\..\modules\Version.ps1"
 Import-Module "$PSScriptRoot\..\modules\SysInfo.ps1"
-
+Import-module "$PSScriptRoot\..\modules\PythonInfo.ps1"
 
 $PowerShellVersion = Get-Version
 
@@ -31,5 +31,34 @@ if ($UserInput.toUpper() -eq "Y") {
 } else {
     Write-Host "System information not exported."
 }
+
+
+$GoForward = $true
+
+$PythonInfo = Detect-Python
+
+if ($PythonInfo["Python Available"]) {
+    Write-Host "Python is available."
+    Write-Host "Python Version: $($PythonInfo["Python Version"])"
+    Write-Host "Python Path: $($PythonInfo["Python Path"])"
+
+    if ($PythonInfo["Pip Available"]) {
+        Write-Host "Pip is available."
+        Write-Host "Pip Version: $($PythonInfo["Pip Version"])"
+    } else {
+        Write-Host "Error Message: $($PythonInfo["Error Message"])"
+        $GoForward = $false
+    }
+} else {
+    Write-Host "Python is not available."
+    Write-Host "Error Message: $($PythonInfo["Error Message"])"
+    $GoForward = $false
+}
+
+
+if ($GoForward -eq $false) {
+    Write-Host "Please install Python and/or Pip before proceeding."
+    exit
+} 
 
 
