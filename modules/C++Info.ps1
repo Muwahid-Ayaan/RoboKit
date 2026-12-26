@@ -8,6 +8,7 @@ $CPPInfo = @{
     "Clang version" = $null
     "GCC" = $false
     "GCC version" = $null
+    "Preferred"    = $null
 }
 $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
     $clCmd   = Get-Command "cl" -ErrorAction SilentlyContinue
