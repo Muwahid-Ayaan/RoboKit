@@ -53,4 +53,6 @@ function Get-SysInfo{
     $TotalInfo = $ComputerInfo, $OSInfo, $CPUInfo, $GPUInfo, $MemoryInfo, $DiskInfo;    
     
     return $TotalInfo
-}
+ }
+ 
+ 

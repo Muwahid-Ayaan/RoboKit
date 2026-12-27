@@ -1,4 +1,4 @@
-function Detect-Python{
+function Get-Python{
     $PythonInfo = @{
         "Python" = $false
         "Python Version" = $null

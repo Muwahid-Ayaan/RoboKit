@@ -1,4 +1,4 @@
-function Detect-CPP{
+function Get-CPP{
 
 
 $CPPInfo = @{
@@ -9,6 +9,7 @@ $CPPInfo = @{
     "GCC" = $false
     "GCC version" = $null
     "Preferred"    = $null
+    "Error Message" = ""
 }
 $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
     $clCmd   = Get-Command "cl" -ErrorAction SilentlyContinue
@@ -54,6 +55,8 @@ $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.e
         $CPPInfo["Preferred"] = "Clang"
     } elseif ($CPPInfo["GCC"]) {
         $CPPInfo["Preferred"] = "GCC"
+    }else{
+        $CPPInfo["Error Message"] = "No C++ Compiler Detected, Please install a C++ Compiler"
     }
 
     return $CPPInfo

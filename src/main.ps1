@@ -44,7 +44,7 @@ $GoForward = @{
     "Ros2" = $true,""
 }
 
-$PythonInfo = Detect-Python
+$PythonInfo = Get-Python
 
 if ($PythonInfo["Python"]) {
     Write-Host "Python is available."
