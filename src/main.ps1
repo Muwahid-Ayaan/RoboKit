@@ -10,34 +10,34 @@ Import-module "$PSScriptRoot\..\modules\CUDAInfo.ps1"
 Import-module "$PSScriptRoot\..\modules\VscodeInfo.ps1"
 Import-module "$PSScriptRoot\..\modules\Templates.ps1"
 
-$PowerShellVersion = Get-Version
+# $PowerShellVersion = Get-Version
 
 
-if ([double]($PowerShellVersion[0..2] -join '') -lt 7.0) {
-    Write-Host "PowerShell version is less than 7.0. Please upgrade to the latest version."
-    exit
-} else {
-    Write-Host "PowerShell version is up to date"
-}
+# if ([double]($PowerShellVersion[0..2] -join '') -lt 7.0) {
+#     Write-Host "PowerShell version is less than 7.0. Please upgrade to the latest version."
+#     exit
+# } else {
+#     Write-Host "PowerShell version is up to date"
+# }
 
-$SysInfo = Get-SysInfo
+# $SysInfo = Get-SysInfo
 
-ForEach ($info in $SysInfo) {
-    Write-Output "-----------------------------"
-    ForEach ($key in $info.Keys) {
-        Write-Output "$key : $($info[$key])"
-    }
-}
+# ForEach ($info in $SysInfo) {
+#     Write-Output "-----------------------------"
+#     ForEach ($key in $info.Keys) {
+#         Write-Output "$key : $($info[$key])"
+#     }
+# }
 
 
-$UserInput = Read-Host -Prompt "Would you like to export this info in a Json File? (Y/N)"
+# $UserInput = Read-Host -Prompt "Would you like to export this info in a Json File? (Y/N)"
 
-if ($UserInput.toUpper() -eq "Y") {
-    @($SysInfo) | ConvertTo-Json -Depth 10 | Set-Content -Path "$PSScriptRoot\..\logs\sysinfo.json" -Encoding UTF8
-    Write-Host "Exported to $PSScriptRoot\logs\sysinfo.json"
-} else {
-    Write-Host "System information not exported."
-}
+# if ($UserInput.toUpper() -eq "Y") {
+#     @($SysInfo) | ConvertTo-Json -Depth 10 | Set-Content -Path "$PSScriptRoot\..\logs\sysinfo.json" -Encoding UTF8
+#     Write-Host "Exported to $PSScriptRoot\logs\sysinfo.json"
+# } else {
+#     Write-Host "System information not exported."
+# }
 
 
 # $GoForward = @{
@@ -84,4 +84,30 @@ if ($UserInput.toUpper() -eq "Y") {
 #     exit
 # }
 
+
+# Import-Module "$PSScriptRoot\..\lib\PSMenu" -Force
+
+# $options = @(
+#     "Python AI/ML",
+#     "Computer Vision",
+#     "C++ Robotics",
+#     "Research Project",
+#     "Exit"
+# )
+
+# do{
+# Clear-Host
+# Write-Host "=== RoboKit Setup Wizard ===" -ForegroundColor Cyan
+# $choice = Show-Menu -MenuItems $options
+
+# switch ($choice) {
+#     "Python AI/ML"  { Start-AIML }
+#     "Computer Vision" { Start-ComputerVision }
+#     "C++ Robotics" { Start-CPPRobotics }
+#     "Research Project" {Start-ResearchProject}
+#     "Exit" { exit }
+# }
+
+# Read-Host "Press Enter to continue."
+# } while ($true) 
 
