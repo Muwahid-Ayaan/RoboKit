@@ -14,41 +14,84 @@ function Select-Folder {
     return $null
 }
 
-function Start-AIML{
-$selectedFolder = Select-Folder -Description "Select your RoboKit workspace folder"
-if ($selectedFolder) {
-    Write-Host "Selected: $selectedFolder" -ForegroundColor Green
-}
+function Start-AIML {
+
+
+    $selectedFolder = Select-Folder -Description "Select your RoboKit workspace folder"
+    if (-not $selectedFolder) {
+        return
+    }
+
+    $ProjectName = Read-Host "Please enter the name of your Project: "
+    $New_Path = $selectedFolder + "\" + $ProjectName
+
+    mkdir $New_Path
+
+    $subfolders = @("src", "datasets", "models", "notebooks", "tests", "config")
+    
+    foreach ($folder in $subfolders) {
+        mkdir $New_Path+"\"+$folder
+    }
 
 
 
 }
 
 
-function Start-ComputerVision{
-$selectedFolder = Select-Folder -Description "Select your RoboKit workspace folder"
-if ($selectedFolder) {
-    Write-Host "Selected: $selectedFolder" -ForegroundColor Green
+function Start-ComputerVision {
+    $selectedFolder = Select-Folder -Description "Select your RoboKit workspace folder"
+    if ($selectedFolder) {
+        Write-Host "Selected: $selectedFolder" -ForegroundColor Green
+    }
+    $ProjectName = Read-Host "Please enter the name of your Project: "
+    $New_Path = $selectedFolder + "\" + $ProjectName
+
+    mkdir $New_Path
+
+    $subfolders = @("data", "annotations", "src", "training", "evalution", "results")
+    
+    foreach ($folder in $subfolders) {
+        mkdir $New_Path+"\"+$folder
+    }
+    
 }
 
+function Start-CPPRobotics {
+    $selectedFolder = Select-Folder -Description "Select your RoboKit workspace folder"
+    if ($selectedFolder) {
+        Write-Host "Selected: $selectedFolder" -ForegroundColor Green
+    }
+    $ProjectName = Read-Host "Please enter the name of your Project: "
+    $New_Path = $selectedFolder + "\" + $ProjectName
+
+    mkdir $New_Path
+
+    $subfolders = @("src", "include", "build", "tests", "docs", "config")
+    
+    foreach ($folder in $subfolders) {
+        mkdir $New_Path+"\"+$folder
+    }
+    
+
+
 }
 
-function Start-CPPRobotics{
- $selectedFolder = Select-Folder -Description "Select your RoboKit workspace folder"
-if ($selectedFolder) {
-    Write-Host "Selected: $selectedFolder" -ForegroundColor Green
-}
+function Start-ResearchProject {
+    $selectedFolder = Select-Folder -Description "Select your RoboKit workspace folder"
+    if ($selectedFolder) {
+        Write-Host "Selected: $selectedFolder" -ForegroundColor Green
+    }
+    $ProjectName = Read-Host "Please enter the name of your Project: "
+    $New_Path = $selectedFolder + "\" + $ProjectName
 
+    mkdir $New_Path
 
-
-}
-
-function Start-ResearchProject{
-$selectedFolder = Select-Folder -Description "Select your RoboKit workspace folder"
-if ($selectedFolder) {
-    Write-Host "Selected: $selectedFolder" -ForegroundColor Green
-}
-
+    $subfolders = @("experiments", "literature", "data", "results", "reports")
+    
+    foreach ($folder in $subfolders) {
+        mkdir $New_Path+"\"+$folder
+    }
+    
 
     
 }

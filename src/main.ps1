@@ -1,14 +1,14 @@
 # Get-Version -Name "PowerShell"
-Import-Module "$PSScriptRoot\..\lib\PSMenu"
-Import-Module "$PSScriptRoot\..\modules\Version.ps1"
-Import-Module "$PSScriptRoot\..\modules\SysInfo.ps1"
-Import-module "$PSScriptRoot\..\modules\PythonInfo.ps1"
-Import-module "$PSScriptRoot\..\modules\C++Info.ps1"
-Import-module "$PSScriptRoot\..\modules\CmakeInfo.ps1"
-Import-module "$PSScriptRoot\..\modules\GitInfo.ps1"
-Import-module "$PSScriptRoot\..\modules\CUDAInfo.ps1"
-Import-module "$PSScriptRoot\..\modules\VscodeInfo.ps1"
-Import-module "$PSScriptRoot\..\modules\Templates.ps1"
+Import-Module "$PSScriptRoot\..\lib\PSMenu" -Force
+Import-Module "$PSScriptRoot\..\modules\Version.ps1" -Force
+Import-Module "$PSScriptRoot\..\modules\SysInfo.ps1" -Force 
+Import-module "$PSScriptRoot\..\modules\PythonInfo.ps1" -Force
+Import-module "$PSScriptRoot\..\modules\C++Info.ps1" -Force
+Import-module "$PSScriptRoot\..\modules\CmakeInfo.ps1" -Force
+Import-module "$PSScriptRoot\..\modules\GitInfo.ps1" -Force
+Import-module "$PSScriptRoot\..\modules\CUDAInfo.ps1" -Force
+Import-module "$PSScriptRoot\..\modules\VscodeInfo.ps1" -Force
+Import-module "$PSScriptRoot\..\modules\Templates.ps1" -Force
 
 # $PowerShellVersion = Get-Version
 
@@ -85,29 +85,29 @@ Import-module "$PSScriptRoot\..\modules\Templates.ps1"
 # }
 
 
-# Import-Module "$PSScriptRoot\..\lib\PSMenu" -Force
 
-# $options = @(
-#     "Python AI/ML",
-#     "Computer Vision",
-#     "C++ Robotics",
-#     "Research Project",
-#     "Exit"
-# )
+$options = @(
+    "Python AI/ML",
+    "Computer Vision",
+    "C++ Robotics",
+    "Research Project",
+    "View System Info",
+    "Exit"
+)
 
-# do{
-# Clear-Host
-# Write-Host "=== RoboKit Setup Wizard ===" -ForegroundColor Cyan
-# $choice = Show-Menu -MenuItems $options
+do {
+    Clear-Host
+    Write-Host "=== RoboKit Setup Wizard ===" -ForegroundColor Cyan
+    $choice = Show-Menu -MenuItems $options
 
-# switch ($choice) {
-#     "Python AI/ML"  { Start-AIML }
-#     "Computer Vision" { Start-ComputerVision }
-#     "C++ Robotics" { Start-CPPRobotics }
-#     "Research Project" {Start-ResearchProject}
-#     "Exit" { exit }
-# }
+    switch ($choice) {
+        "Python AI/ML" { Start-AIML }
+        "Computer Vision" { Start-ComputerVision }
+        "C++ Robotics" { Start-CPPRobotics }
+        "Research Project" { Start-ResearchProject }
+        "View System Info" { Show-SystemInfo }
+        "Exit" { exit }
+    }
 
-# Read-Host "Press Enter to continue."
-# } while ($true) 
+} while ($true) 
 
