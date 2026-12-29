@@ -29,19 +29,27 @@ function Start-AIML {
         return
     }
 
-    $ProjectName = Read-Host "Please enter the name of your Project: "
-    $New_Path = $selectedFolder + "\" + $ProjectName
+    $ProjectName = (Read-Host "Please enter the name of your Project: ").trim()
+    $New_Path = "$selectedFolder\$ProjectName"
 
-    mkdir $New_Path
+    mkdir $New_Path -ErrorAction SilentlyContinue
 
     $subfolders = @("src", "datasets", "models", "notebooks", "tests", "config")
     
     foreach ($folder in $subfolders) {
-        mkdir $New_Path+"\"+$folder
+
+        $Success = [bool](mkdir "$New_Path\$folder"  -ErrorAction SilentlyContinue)  
+
+        if ($Success){
+            Write-Host "Folder made $($folder)"
+        }
+        else{
+            Write-Host "Files NOT created or already exist"
+        }
     }
-
-
-
+    Write-Host "==================="
+    Get-PyMessages
+    Read-Host "Press enter to Continue"
 }
 
 
@@ -51,14 +59,21 @@ function Start-ComputerVision {
         Write-Host "Selected: $selectedFolder" -ForegroundColor Green
     }
     $ProjectName = Read-Host "Please enter the name of your Project: "
-    $New_Path = $selectedFolder + "\" + $ProjectName
+    $New_Path = "$selectedFolder\$ProjectName"
 
-    mkdir $New_Path
+    mkdir $New_Path  -ErrorAction SilentlyContinue
 
     $subfolders = @("data", "annotations", "src", "training", "evalution", "results")
     
     foreach ($folder in $subfolders) {
-        mkdir $New_Path+"\"+$folder
+
+        $Success = [bool](mkdir "$New_Path\$folder"  -ErrorAction SilentlyContinue)  
+        if ($Success){
+            Write-Host "Folder made $($folder)"
+        }
+        else{
+            Write-Host "Files NOT created or already exist"
+        }
     }
     
 }
@@ -69,15 +84,24 @@ function Start-CPPRobotics {
         Write-Host "Selected: $selectedFolder" -ForegroundColor Green
     }
     $ProjectName = Read-Host "Please enter the name of your Project: "
-    $New_Path = $selectedFolder + "\" + $ProjectName
+    $New_Path = "$selectedFolder\$ProjectName"
 
-    mkdir $New_Path
+    mkdir $New_Path -ErrorAction SilentlyContinue
 
     $subfolders = @("src", "include", "build", "tests", "docs", "config")
     
     foreach ($folder in $subfolders) {
-        mkdir $New_Path+"\"+$folder
+
+        $Success = [bool](mkdir "$New_Path\$folder"  -ErrorAction SilentlyContinue)  
+        if ($Success){
+            Write-Host "Folder made $($folder)"
+        }
+        else{
+            Write-Host "Files NOT created or already exist"
+        }
     }
+
+
     
 
 
@@ -89,14 +113,21 @@ function Start-ResearchProject {
         Write-Host "Selected: $selectedFolder" -ForegroundColor Green
     }
     $ProjectName = Read-Host "Please enter the name of your Project: "
-    $New_Path = $selectedFolder + "\" + $ProjectName
+    $New_Path = "$selectedFolder\$ProjectName"
 
-    mkdir $New_Path
+    mkdir $New_Path  -ErrorAction SilentlyContinue
 
     $subfolders = @("experiments", "literature", "data", "results", "reports")
     
     foreach ($folder in $subfolders) {
-        mkdir $New_Path+"\"+$folder
+
+        $Success = [bool](mkdir "$New_Path\$folder"  -ErrorAction SilentlyContinue)  
+        if ($Success){
+            Write-Host "Folder made $($folder)"
+        }
+        else{
+            Write-Host "Files NOT created or already exist"
+        }
     }
     
 
@@ -104,35 +135,3 @@ function Start-ResearchProject {
 }
 
 
-# $PythonInfo = Get-Python
-
-# if ($PythonInfo["Python"]) {
-#     Write-Host "Python is available."
-#     Write-Host "Python Version: $($PythonInfo["Python Version"])"
-#     Write-Host "Python Path: $($PythonInfo["Python Path"])"
-
-#     if ($PythonInfo["Pip"]) {
-#         Write-Host "Pip is available."
-#         Write-Host "Pip Version: $($PythonInfo["Pip Version"])"
-#     } else {
-#         $GoForward["Pip"][0] = $false
-#         $GoForward["Pip"][1] += "$($PythonInfo["Error Message"])"
-#     }
-# } else {
-#     $GoForward["Python"][1] += "$($PythonInfo["Error Message"])"
-#     $GoForward["Python"][0] = $false
-# }
-
-# $ContinueCode = $True
-# foreach ($key in $GoForward.Keys) {
-#     if ($GoForward[$key][0] -eq $false) {
-#         $ContinueCode = $false
-#         Write-Host "Error Message: $($GoForward[$key][1])"
-#     } 
-# }
-
-
-# if ($ContinueCode -ne $True){
-#     Write-Host "Please fix the previous errors to continue with execution."
-#     exit
-# }
