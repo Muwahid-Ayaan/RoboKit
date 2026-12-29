@@ -18,6 +18,8 @@ function Get-VSCode {
         if ($versionOutput) {
             $VSCodeInfo["Version"] = $versionOutput[0]
         }
+                $VSCodeInfo["Success Message"] += "VS Code is installed and available in System PATH.`n"
+
     } else {
         $possiblePaths = @(
             "$env:LOCALAPPDATA\Programs\Microsoft VS Code\bin\code.cmd",
@@ -43,6 +45,7 @@ function Get-VSCode {
     if (-not $VSCodeInfo["Installed"]) {
         $VSCodeInfo["Error Message"] += "VS Code not detected."
     }
+    $VSCodeInfo["Success Message"] = $VSCodeInfo["Success Message"].TrimEnd()
 
     $VSCodeInfo["Error Message"] = $VSCodeInfo["Error Message"].TrimEnd()
     return $VSCodeInfo
@@ -56,9 +59,8 @@ function Get-VSMessages{
 
         Write-Host "VSCode Version: $($VSCodeInfo["Version"])"
         if($VSCodeInfo["Path"]){
-        Write-Host "Python Path: $($VSCodeInfo["Path"])"}
+        Write-Host "VsCode Path: $($VSCodeInfo["Path"])"}
 
-        
     } 
     
 if ($VSCodeInfo["Success Message"].Length -ne 0){

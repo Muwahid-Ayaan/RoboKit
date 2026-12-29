@@ -1,7 +1,7 @@
 function Get-Git{
     $GitInfo = @{
         "Git" = $false
-        "Git version" = $null
+        "Git version" = ""
         "Error Message" = ""
         "Success Message" = ""
     }
@@ -9,7 +9,7 @@ function Get-Git{
     $GitInfo["Git"] = [bool](Get-Command "git" -ErrorAction SilentlyContinue)
     
     if ($GitInfo["Git"]){
-        $GitInfo["Git version"] = (git --version -replace "git version", "").trim()2>&1
+        $GitInfo["Git version"] = ((git --version 2>&1) -replace "git version", "").trim()
         $GitInfo["Success Message"] = "Git was found in PATH."
     }
     else{
