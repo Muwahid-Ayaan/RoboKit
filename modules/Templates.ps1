@@ -49,6 +49,7 @@ function Start-AIML {
     }
     Write-Host "==================="
     Get-PyMessages
+    Get-VSMessages
     Read-Host "Press enter to Continue"
 }
 

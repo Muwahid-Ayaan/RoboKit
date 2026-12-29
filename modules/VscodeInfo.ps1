@@ -4,7 +4,8 @@ function Get-VSCode {
         "Version"= $null
         "Path"= $null
         "InPath"= $false
-        "Error Messages" = ""
+        "Success Message" = ""
+        "Error Message" = ""
     }
 
     $codeCmd = Get-Command "code" -ErrorAction SilentlyContinue
@@ -28,7 +29,7 @@ function Get-VSCode {
             if (Test-Path $path) {
                 $VSCodeInfo["Installed"] = $true
                 $VSCodeInfo["Path"] = $path
-                $VSCodeInfo["Error Messages"] += "VS Code is installed at '$path', but 'code' is not in PATH.`n"
+                $VSCodeInfo["Error Message"] += "VS Code is installed at '$path', but 'code' is not in PATH.`n"
 
                 $versionOutput = & $path --version 2>$null
                 if ($versionOutput) {
@@ -40,9 +41,37 @@ function Get-VSCode {
     }
 
     if (-not $VSCodeInfo["Installed"]) {
-        $VSCodeInfo["Error Messages"] += "VS Code not detected."
+        $VSCodeInfo["Error Message"] += "VS Code not detected."
     }
 
-    $VSCodeInfo["Error Messages"] = $VSCodeInfo["Error Messages"].TrimEnd()
+    $VSCodeInfo["Error Message"] = $VSCodeInfo["Error Message"].TrimEnd()
     return $VSCodeInfo
+}
+
+
+function Get-VSMessages{
+    $VSCodeInfo = Get-VSCode
+
+    if ($VSCodeInfo["Installed"]) {
+
+        Write-Host "VSCode Version: $($VSCodeInfo["Version"])"
+        if($VSCodeInfo["Path"]){
+        Write-Host "Python Path: $($VSCodeInfo["Path"])"}
+
+        
+    } 
+    
+if ($VSCodeInfo["Success Message"].Length -ne 0){
+        Write-host "==============================" -ForegroundColor Green
+        Write-Host $VSCodeInfo["Success Message"].trim() -ForegroundColor Green
+        Write-host "==============================" -ForegroundColor Green
+
+    }
+    if ($VSCodeInfo["Error Message"].Length -ne 0){
+        Write-host "==============================" -ForegroundColor Red
+        Write-Host $VSCodeInfo["Error Message"] -ForegroundColor Red
+        Write-host "==============================" -ForegroundColor Red
+
+    }
+    
 }

@@ -43,7 +43,6 @@ function Get-PyMessages{
     $PythonInfo = Get-Python
 
     if ($PythonInfo["Python"]) {
-        Write-Host "Python is available."
         Write-Host "Python Version: $($PythonInfo["Python Version"])"
         Write-Host "Python Path: $($PythonInfo["Python Path"])"
 
