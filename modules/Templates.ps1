@@ -50,6 +50,7 @@ function Start-AIML {
     Write-Host "==================="
     Get-PyMessages
     Get-VSMessages
+    Get-GitMessages
     Read-Host "Press enter to Continue"
 }
 
@@ -76,7 +77,11 @@ function Start-ComputerVision {
             Write-Host "Files NOT created or already exist"
         }
     }
-    
+    Write-Host "==================="
+    Get-PyMessages
+    Get-VSMessages
+    Get-GitMessages
+    Read-Host "Press enter to Continue"
 }
 
 function Start-CPPRobotics {
@@ -101,7 +106,12 @@ function Start-CPPRobotics {
             Write-Host "Files NOT created or already exist"
         }
     }
-
+    Write-Host "==================="
+        Get-CPPMessages
+        Get-VSMessages
+        Get-GitMessages
+        Get-CmakeMessages
+        Read-Host "Press enter to Continue"
 
     
 

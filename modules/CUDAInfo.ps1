@@ -57,8 +57,24 @@ function Get-CUDA {
 
 function Get-CUDAMessages{
 
+ $CUDAInfo = Get-CUDA
+ 
+ if($CUDAInfo["GPU Version"]){
+    Write-Host "NVIDIA Driver Version: $($CUDAInfo["GPU Version"])"
+}
+
+ if ($CUDAInfo["Success Message"].Length -ne 0) {
+        Write-Host "==============================" -ForegroundColor Green
+        Write-Host $CUDAInfo["Success Message"].Trim() -ForegroundColor Green
+        Write-Host "==============================" -ForegroundColor Green
+    }
+
+    if ($CUDAInfo["Error Message"].Length -ne 0) {
+        Write-Host "==============================" -ForegroundColor Red
+        Write-Host $CUDAInfo["Error Message"].Trim() -ForegroundColor Red
+        Write-Host "==============================" -ForegroundColor Red
+    }
 
 
 
-    
 }
